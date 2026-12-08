@@ -1,10 +1,10 @@
 ---
 name: ui-craft-antislop
 description: >-
-  Unified Clean UI/UX & Anti-Slop Craftsmanship skill (merging Impeccable UX
-  architecture, 7-axis Anti-Slop filter, and SVG/CustomPainter card craft) that
-  audits and refines cards, SVG ornaments, colors, typography/fonts, icons,
-  cognitive load, spacing rhythm, and interactive states across Web and Flutter.
+  Unified Polyglot Clean UI/UX & Anti-Slop Craftsmanship skill (merging Impeccable
+  UX architecture, 7-axis Anti-Slop filter, and SVG/Vector card craft) across all
+  languages & UI frameworks (HTML/CSS, React/Next/Vue/Svelte/Astro, Flutter/Dart,
+  SwiftUI, Jetpack Compose, PHP Blade, Django/Jinja, Rails ERB, Blazor/Razor).
   Triggers on: ui-craft-antislop, anti slop ai, audit card warna font icon,
   pemanis svg, percantik card anti slop, clean ui ux, audit ui ux.
 ---
