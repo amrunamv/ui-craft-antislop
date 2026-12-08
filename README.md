@@ -14,7 +14,7 @@ curl -fsSL https://raw.githubusercontent.com/amrunamv/ui-craft-antislop/main/ins
 curl -fsSL https://raw.githubusercontent.com/amrunamv/ui-craft-antislop/main/install.sh | bash -s -- --target all
 ```
 
-### Install for a specific provider (`gemini`, `claude`, `codex`, `cursor`, `agents`)
+### Install for a specific provider (`gemini`, `claude`, `codex`, `cursor`, `windsurf`, `cline`, `agents`)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/amrunamv/ui-craft-antislop/main/install.sh | bash -s -- --target claude
 ```

@@ -26,7 +26,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     --target|-t)
       if [[ $# -lt 2 ]]; then
-        echo "Error: --target requires a value (auto|all|agents|gemini|claude|codex|cursor)" >&2
+        echo "Error: --target requires a value (auto|all|agents|gemini|claude|codex|cursor|windsurf|cline)" >&2
         exit 1
       fi
       TARGET="$2"
@@ -47,7 +47,7 @@ Options:
   -g, --global             Install globally for the current user (default)
   -p, --project [DIR]      Install into a project directory (default: .)
   -t, --target PROVIDER    Target provider: auto (default), all, agents,
-                           gemini, claude, codex, cursor
+                           gemini, claude, codex, cursor, windsurf, cline
   -u, --uninstall          Remove ui-craft-antislop from target locations
   -h, --help               Show this help message
 EOF
@@ -103,12 +103,16 @@ if [[ "$MODE" == "project" ]]; then
     codex)       TARGETS+=("$ABS_PROJ/.codex/skills/$SKILL_NAME") ;;
     cursor)      TARGETS+=("$ABS_PROJ/.cursor/skills/$SKILL_NAME") ;;
     gemini)      TARGETS+=("$ABS_PROJ/.gemini/skills/$SKILL_NAME") ;;
+    windsurf)    TARGETS+=("$ABS_PROJ/.windsurf/skills/$SKILL_NAME") ;;
+    cline)       TARGETS+=("$ABS_PROJ/.cline/skills/$SKILL_NAME") ;;
     all)
       TARGETS+=(
         "$ABS_PROJ/.agents/skills/$SKILL_NAME"
         "$ABS_PROJ/.claude/skills/$SKILL_NAME"
         "$ABS_PROJ/.codex/skills/$SKILL_NAME"
         "$ABS_PROJ/.cursor/skills/$SKILL_NAME"
+        "$ABS_PROJ/.windsurf/skills/$SKILL_NAME"
+        "$ABS_PROJ/.cline/skills/$SKILL_NAME"
       )
       ;;
     *)
@@ -122,7 +126,9 @@ else
     gemini) TARGETS+=("${HOME}/.gemini/config/skills/$SKILL_NAME") ;;
     claude) TARGETS+=("${HOME}/.claude/skills/$SKILL_NAME") ;;
     codex)  TARGETS+=("${HOME}/.codex/skills/$SKILL_NAME") ;;
-    cursor) TARGETS+=("${HOME}/.cursor/skills/$SKILL_NAME") ;;
+    cursor)   TARGETS+=("${HOME}/.cursor/skills/$SKILL_NAME") ;;
+    windsurf) TARGETS+=("${HOME}/.codeium/windsurf/skills/$SKILL_NAME") ;;
+    cline)    TARGETS+=("${HOME}/.cline/skills/$SKILL_NAME") ;;
     all)
       TARGETS+=(
         "${HOME}/.agents/skills/$SKILL_NAME"
@@ -130,6 +136,8 @@ else
         "${HOME}/.claude/skills/$SKILL_NAME"
         "${HOME}/.codex/skills/$SKILL_NAME"
         "${HOME}/.cursor/skills/$SKILL_NAME"
+        "${HOME}/.codeium/windsurf/skills/$SKILL_NAME"
+        "${HOME}/.cline/skills/$SKILL_NAME"
       )
       ;;
     auto)
@@ -138,6 +146,8 @@ else
       [[ -d "${HOME}/.claude" ]] && TARGETS+=("${HOME}/.claude/skills/$SKILL_NAME")
       [[ -d "${HOME}/.codex" ]]  && TARGETS+=("${HOME}/.codex/skills/$SKILL_NAME")
       [[ -d "${HOME}/.cursor" ]] && TARGETS+=("${HOME}/.cursor/skills/$SKILL_NAME")
+      [[ -d "${HOME}/.codeium/windsurf" ]] && TARGETS+=("${HOME}/.codeium/windsurf/skills/$SKILL_NAME")
+      [[ -d "${HOME}/.cline" ]]  && TARGETS+=("${HOME}/.cline/skills/$SKILL_NAME")
       ;;
     *)
       echo "Unknown target: $TARGET" >&2
